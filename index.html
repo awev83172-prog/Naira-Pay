@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Topupday | Airtime, Bills &amp; data</title>
+	<script src="https://cdn.tailwindcss.com/"></script>
+	<link rel="stylesheet" href="css/line-awesome.min.css">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link rel="stylesheet" type="text/css" href="css/styles1c07.css">
+	<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
+	<style>
+	#my-svg {
+   filter:invert(10%) sepia(83%) saturate(3325%) hue-rotate(232deg) brightness(50%) contrast(125%)}
+	</style>
+	 <style type="text/tailwindcss">
+
+	    @layer utilities {
+	      .container {
+	        @apply sm:w-[567px] md:w-[768px] lg:w-[1200px] mx-auto px-5;
+	      }
+
+	      html, body {
+	      	@apply scroll-smooth;
+	      }
+
+	      .container-fluid {
+	        @apply px-5 md:px-16;
+	      }
+
+			.btn {
+				@apply text-white whitespace-nowrap;
+			}
+
+			.btn-xl {
+				@apply py-4 px-8 text-sm;
+			}
+
+			.btn-lg {
+				@apply py-3 px-5 text-sm;
+			}
+
+			.btn-sm {
+				@apply py-1 text-sm px-5;
+			}
+
+			.btn-xs {
+				@apply py-1 text-xs px-2;
+			}
+
+			.btn-primary {
+				@apply bg-primary text-white hover:bg-opacity-70;
+			}
+
+			.form-group {
+				@apply relative space-y-2;
+			}
+
+			.form-group label {
+				@apply text-xs;
+			}
+
+			.form-control {
+				@apply w-full z-10 rounded placeholder-gray-400 py-3 px-3 text-dark bg-white transition text-xs focus:outline-0;
+			}
+
+	      .logo {
+	      	@apply w-[70px] h-auto;
+	      }
+
+	      .main-nav .nav-bar-lg {
+	      	@apply w-full absolute z-50 top-[50px] left-0 min-h-[80vh] md:min-h-0 bg-white lg:static flex-col lg:flex-row justify-center lg:justify-start items-center shadow-xl lg:shadow-none space-x-2 space-y-3 md:space-y-0 transition;
+	      }
+
+	      ul.nav-bar-lg a.nav-link {
+	      	@apply block px-7 py-4 text-xs rounded-lg hover:bg-primary hover:text-white transition;
+	      }
+
+	      ul.nav-bar-lg a.active {
+	      	@apply bg-primary text-white;
+	      }
+
+		  .latest-update { 
+    @apply px-3 bg-emerald-500 text-xs md:text-sm text-white flex flex-wrap text-center items-center justify-center py-3; 
+} 
+
+		  .section-title {
+			@apply text-2xl md:text-4xl font-medium;
+		  }
+
+		  .title {
+			@apply text-3xl md:text-5xl font-medium;
+		  }
+
+		  .short-caption {
+			@apply text-primary bg-primary bg-opacity-10 rounded-lg py-2 px-5 inline-block text-sm space-x-2;
+		  }
+	    }
+  </style>
+
+	<script>
+	    tailwind.config = {
+	      theme: {
+	        extend: {
+	          colors: {
+	            dark : '#2C2E2F',
+				primary : '#000000',
+	            light : '#fafafa',
+	          }
+	        }
+	      }
+	    }
+  </script>
+</head>
+<body x-data="">
+
+<section class="block overflow-hidden min-h-screen text-dark">
+
+<section class="latest-update" style="background: #00000e !important">
+	<span><b>Important</b> — Pay bills @ease with. <a href="#" class="hover:underline">Learn more –&gt;</a></span>
+</section>
+<section class="bg-white py-3 z-50" x-data="{ show : false }">
+	<nav class="px-5 flex items-center justify-between main-nav relative z-50 bg-white">
+		<img src="nailogo.jpg" alt="nailogo.jpg" class="h-[50px] md:h-[70px] w-auto">
+
+		<section>
+			<ul x-cloak="" class="nav-bar-lg" :class="show ? 'flex' : 'hidden lg:flex'" x-transition="">
+				<li>
+					<a class="nav-link active" href="#">Home</a>
+				</li>
+				<li>
+					<a class="nav-link" href="#why">Why NairaPay</a>
+				</li>
+				<li>
+					<a class="nav-link" href="#faqs">Faqs</a>
+				</li>
+				<li>
+					<a class="nav-link" href="#contact">Contact Us</a>
+				</li>
+
+				<li class="lg:hidden flex items-center justity-center space-x-3">
+						<a href="https://app.NairaPay.net.ng/auth/REGISTER">
+         <div class=" w-auto border font-bold text-sm rounded-full border-black-300 p-4 text-primary"> 
+        REGISTER
+          </div>
+         </a> 
+        <a href="https://app.NairaPay.net.ng/auth/lOGIN">
+         <div class=" w-auto border font-bold text-sm rounded-full border-black-300 p-4 text-primary"> 
+      LOGIN NOW
+          </div>
+         </a>
+				</li>
+
+			</ul>
+		</section>
+
+		<section>
+			<ul x-cloak="" class="hidden lg:block">
+				<li class="flex items-center justity-start space-x-3">
+				<a href="https://app.NairaPay.net.ng/auth/register">
+         <div class=" w-auto border font-bold text-sm rounded-full border-black-300 p-4 text-primary"> 
+        REGISTER
+          </div>
+         </a>
+        <a href="https://app.NairaPay.net.ng/auth/login">
+         <div class=" w-auto border font-bold text-sm rounded-full border-black-300 p-4 text-primary"> 
+      L0GIN NOW
+          </div>
+         </a>
+				</li>
+			</ul>
+
+			<button class="lg:hidden text-primary text-2xl" x-on:click="show = !show">
+				<i :class="show ? 'las la-times' : 'las la-bars'"></i>
+			</button>
+		</section>
+	</nav>
+</section>
+<section class="relative py-10 ">
+	<div class="container relative z-20">
+		<section class="grid md:grid-cols-2 gap-10 md:gap-7">
+
+			<section class="space-y-5 text-center md:text-left">
+
+				<div class="short-caption">
+					<i class="las la-arrow-right"></i>
+					<span>Earn Effortlessly,Advertise Smartly</span>
+				</div>
+				<h1 class="text-3xl md:text-4xl lg:text-6xl font-medium" style="line-height: 1.2;">ADS MANAGEMENT, SOCIALMEDIA MONIETIZATION</h1>
+				<p>"Boost your online presence with seamless ad management, social media monetization, airtime purchases, and easy withdrawals – all in one place!"</p>	
+				
+				<div class="flex items-center justify-center md:justify-start space-x-3">
+					<a href="https://app.NairaPay.net.ng/auth/register">
+         <div class=" w-auto border font-bold text-sm rounded-full border-Black-300 p-4"
+         > 
+        REGISTER
+          </div>
+         </a>
+        <a href="https://app.NairaPay.net.ng/auth/login">
+         <div class=" w-auto border font-bold text-sm rounded-full border-BLACK-300 p-4"> 
+      LOGIN NOW
+          </div>
+         </a>
+				</div>
+<section class="space-y-3 flex flex-col items-center md:items-start md:justify-end ">
+				<h2>Get the App</h2>
+				<div class="flex items-center justify-center md:justify-start space-x-3">
+					<a href="https://NairaPay.net.ng/NairaPay.apk">
+						<img src="images/google-play-store-light.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+					<a href="#">
+						<img src="images/apple-store-light.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+				</div>
+			</section>
+			</section>
+
+			<section class="relative">
+				<img src="images/app.png" id"my-svg" alt="">
+			</section>
+
+
+		</section>
+	</div>
+	<img src="images/half-moon.svg" alt="" id="my-svg" class="absolute top-0 -left-5">
+</section>
+
+<section class="py-5 relative" id="why">
+	<img src="images/left-design.svg" class="absolute -left-40 md:left-0 top-[100px] z-0" alt="" id="my-svg">
+	<img src="images/right-design.svg" class="absolute -right-40 md:right-0 top-[100px] z-0" alt="" id="my-svg">
+
+    <section class="container space-y-10 relative z-10">
+		<header class="mx-auto lg:w-3/5 text-center space-y-3">
+			<h2 class="section-title"> Why Choose NairaPay?</h2>
+			<p>"Maximize your online earnings with easy ad management, social media monetization, and seamless transactions for airtime purchases and withdrawals."</p>
+		</header>
+
+        <section class="grid md:grid-cols-2 mx-auto lg:w-3/4 gap-5 md:gap-10">
+			  <section class="rounded-2xl space-y-3 p-5 md:p-7 text-center bg-primary text-white">
+    <h2 class="font-medium text-md">ADS MANAGEMENT</h2>
+    <p class="text-sm">"Streamline your online advertising with our efficient ads management system, designed to boost your reach audience</p>
+  </section>
+    <section class="rounded-2xl space-y-3 p-5 md:p-7 text-center bg-light hover:bg-primary hover:text-white">
+    <h2 class="font-medium text-md">Reliable</h2>
+    <p class="text-sm">Naira-Pay offers real-time transactions, enabling fast and secure payments.</p>
+  </section>
+    <section class="rounded-2xl space-y-3 p-5 md:p-7 text-center bg-light hover:bg-primary hover:text-white">
+    <h2 class="font-medium text-md">Detailed and simplified experience</h2>
+    <p class="text-sm">"Our app offers advanced ad targeting and optimization tools to maximize your social media earnings and ad revenue."</p>
+  </section>
+    <section class="rounded-2xl space-y-3 p-5 md:p-7 text-center bg-light hover:bg-primary hover:text-white">
+    <h2 class="font-medium text-md">Maximum satisfaction in all your transactions</h2>
+    <p class="text-sm">Enjoy a worry-free and secure trading experience with maximum satisfaction guaranteed in all your transactions.</p>
+  </section>
+  		</section>
+
+
+		<section class="grid md:grid-cols-2">
+
+			<section class="order-2 md:order-1 flex items-center md:items-start justify-center flex-col space-y-5">
+				<h1 class="text-3xl md:text-4xl lg:text-6xl font-medium" style="line-height: 1.1;">Download <span class="text-primary">NairaPay<</span> Now!</h1>
+				<div class="flex items-center justify-center md:justify-start space-x-3">
+					<a href="https://topupday.net.ng/NairaPay.apk">
+						<img src="images/google-store.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+					<a href="#">
+						<img src="images/apple-store.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+				</div>
+			</section>
+
+			<section class="order-1 md:order-2">
+				<img src="images/dpage.png" alt="" id="my-svgj" class="scale-70">
+			</section>
+		</section>
+    </section>
+</section>
+
+<section class="py-5 relative">
+    <section class="container relative z-10 space-y-5 swiper mySwiper">
+		<header class="space-y-3 md:w-1/2">
+				<h2 class="section-title">What our customers say about NairaPay</h2>
+				<p>Read what our satisfied customers have to say about their NairaPay experience and discover why Topupday is the go-to solution for all your crypto trading needs.</p>
+		</header>
+
+		<nav class="flex items-center justify-end space-x-3">
+			<button class="w-[60px] h-[60px] bg-light rounded-full hover:bg-primary hover:text-white testimonial-swiper-button-prev">
+				<i class="las la-angle-left"></i>
+			</button>
+			<button class="w-[60px] h-[60px] bg-light rounded-full hover:bg-primary hover:text-white testimonial-swiper-button-next">
+				<i class="las la-angle-right"></i>
+			</button>
+		</nav>
+
+		<section class="swiper-wrapper">
+			  <div class="p-5 md:p-7 bg-light space-y-5 md:space-y-7 rounded-2xl swiper-slide">
+    <div class="space-y-3">
+      <img src="images/rating.svg" alt="">
+      <p class="text-sm">I have been using NairaPay for over a year now and I can confidently say that it has revolutionized the way I top up my phone. The app is user-friendly and provides detailed insights into my trading activities. The support team is also incredibly responsive and helpful.</p>
+    </div>
+    <div class="flex items-center space-x-3">
+      <img src="images/user1.png" alt="" class="h-[50px] w-auto ">
+      <div class="flex flex-col">
+        <span class="font-medium">Noah W.</span>
+        <span class="text-sm">User Experience</span>
+      </div>
+    </div>
+  </div>
+  <div class="p-5 md:p-7 bg-light space-y-5 md:space-y-7 rounded-2xl swiper-slide">
+    <div class="space-y-3">
+      <img src="images/rating.svg" alt="">
+      <p class="text-sm">I used to find Bills Payments quite daunting, but NairaPay has completely changed that for me. The app is straightforward and easy to navigate, which has made Bills a seamless and enjoyable experience. I highly recommend Topupday to anyone looking to get started in VTU.</p>
+    </div>
+    <div class="flex items-center space-x-3">
+      <img src="images/user2.png" alt="" class="h-[50px] w-auto ">
+      <div class="flex flex-col">
+        <span class="font-medium">Augustina Iyalla</span>
+        <span class="text-sm">CEO</span>
+      </div>
+    </div>
+  </div>
+  <div class="p-5 md:p-7 bg-light space-y-5 md:space-y-7 rounded-2xl swiper-slide">
+    <div class="space-y-3">
+      <img src="images/rating.svg" alt="">
+      <p class="text-sm">As a Advertiser, I have tried many different platforms over the years. However, NairaPay stands out as one of the best I have used. It offers a wide range of features and tools that have helped me maximize my profits. The security measures are also top-notch, which gives me peace of mind when doing ads.</p>
+    </div>
+    <div class="flex items-center space-x-3">
+      <img src="images/user3.png" alt="" class="h-[50px] w-auto ">
+      <div class="flex flex-col">
+        <span class="font-medium">Omolara Okonkwo</span>
+        <span class="text-sm">Convenience</span>
+      </div>
+    </div>
+  </div>
+		</section>
+	</section>
+</section>
+
+<section class="py-16 relative" id="faqs">
+    <section class="container relative z-10 space-y-10">
+		<header class="space-y-3 md:w-3/4">
+				<h2 class="section-title">Have a question?</h2>
+				<p>Have a question about our platform or services? We've got you covered. Browse our FAQs to find the information you need, or get in touch with us for personalized support.</p>
+		</header>
+
+
+		
+            <section class="grid md:grid-cols-4 gap-10" x-data="{ faqType : 'General' }">
+                    <div class="overflow-x-auto text-sm md:text-base flex space-x-2 md:space-x-0 flex-row md:flex-col justify-start items-start md:space-y-7">
+                        <button x-on:click="faqType = 'General'" :class="faqType == 'General' ? 'bg-primary text-white' : 'bg-light'" class="rounded-lg py-3 px-4 w-full">
+                            <span>General</span>
+                        </button>
+
+
+                        <button x-on:click="faqType = 'Transactions'" :class="faqType == 'Transactions' ? 'bg-primary text-white' : 'bg-light'" class="rounded-lg py-3 px-4 w-full">
+                            <span>Transactions</span>
+                        </button>
+
+						<button x-on:click="faqType = 'Payments'" :class="faqType == 'Payments' ? 'bg-primary text-white' : 'bg-light'" class="rounded-lg py-3 px-4 w-full">
+                            <span>Payments</span>
+                        </button>
+
+						<button x-on:click="faqType = 'Returns'" :class="faqType == 'Returns' ? 'bg-primary text-white' : 'bg-light'" class="rounded-lg py-3 px-4 w-full">
+                            <span>Returns</span>
+                        </button>
+
+						<button x-on:click="faqType = 'Careeers'" :class="faqType == 'Careeers' ? 'bg-primary text-white' : 'bg-light'" class="rounded-lg py-3 px-4 w-full">
+                            <span>Careeers</span>
+                        </button>
+						
+                    </div>
+            <section class="space-y-5 md:col-span-3">
+                
+               <section x-show="faqType == 'General">
+
+                  <div class="space-y-5 border-b pb-5 md:pb-7" x-data="{ show : true}" x-on:click.away="show = false">
+    <header class="flex items-center space-x-5 justify-between cursor-pointer">
+      <h2 x-on:click="show = !show" class="font-semibold">How do I get started with NairaPay?</h2>
+      <button x-on:click="show = !show"></button>
+    </header>
+    <p x-show="show" x-transition:enter.duration.1000ms="" x-transition:leave.duration.1000ms="" class="text-sm opacity-90">
+      To get started with NairaPay, simply download the app, create an account, link your bank account, and start Paying your favorite Bills and Giftcard.    </p>
+  </div>
+  <div class="space-y-5 border-b py-5 md:py-7" x-data="{ show : false}" x-on:click.away="show = false">
+    <header class="flex items-center space-x-5 justify-between cursor-pointer">
+      <h2 x-on:click="show = !show" class="font-semibold">How secure is NairaPay?</h2>
+      <button x-on:click="show = !show"></button>
+    </header>
+    <p x-show="show" x-transition:enter.duration.1000ms="" x-transition:leave.duration.1000ms="" class="text-sm opacity-90">
+      NairaPay Service is really fast our app is powered by kuda open banking API which makes our service fast and easy.    </p>
+  </div>
+  <div class="space-y-5 border-b py-5 md:py-7" x-data="{ show : false}" x-on:click.away="show = false">
+    <header class="flex items-center space-x-5 justify-between cursor-pointer">
+      <h2 x-on:click="show = !show" class="font-semibold">What types of ads can I Run on NairaPay?</h2>
+      <button x-on:click="show = !show"></button>
+    </header>
+    <p x-show="show" x-transition:enter.duration.1000ms="" x-transition:leave.duration.1000ms="" class="text-sm opacity-90">
+      Run a variety of ad formats, including display ads, sponsored content, video ads, and influencer partnerships, to reach your target audience.    </p>
+  </div>
+  <div class="space-y-5 border-b py-5 md:py-7" x-data="{ show : false}" x-on:click.away="show = false">
+    <header class="flex items-center space-x-5 justify-between cursor-pointer">
+      <h2 x-on:click="show = !show" class="font-semibold">How long does it take to process a transaction on NairaPay</h2>
+      <button x-on:click="show = !show"></button>
+    </header>
+    <p x-show="show" x-transition:enter.duration.1000ms="" x-transition:leave.duration.1000ms="" class="text-sm opacity-90">
+      NairaPay Payments are processed instantly we have a 247 active service.    </p>
+  </div>
+  <div class="space-y-5 border-b py-5 md:py-7" x-data="{ show : false}" x-on:click.away="show = false">
+    <header class="flex items-center space-x-5 justify-between cursor-pointer">
+      <h2 x-on:click="show = !show" class="font-semibold">What if I have issues with my NairaPay account or transactions?</h2>
+      <button x-on:click="show = !show"></button>
+    </header>
+    <p x-show="show" x-transition:enter.duration.1000ms="" x-transition:leave.duration.1000ms="" class="text-sm opacity-90">
+      If you face any issues with transacting with NairaPay we have a LiveChat Team who will attend to your case or you can email us via help@NairaPay.ng.    </p>
+  </div>
+               </section>
+            </section>
+		</section>
+
+	</section>
+</section>
+
+<section class="py-16 relative" id="contact">
+	<img src="images/cone.svg" class="absolute -right-72 md:right-0 top-0 z-0" alt="" id="my-svg">
+	<img src="images/half-moon.svg" class="absolute bottom-0 left-0 z-0" alt="" id="my-svg">
+
+    <section class="container grid md:grid-cols-2 gap-10 relative z-10">
+		<section class="space-y-16">
+			<header class="space-y-1">
+				<h2 class="section-title">Get in touch</h2>
+				<p>Have an enquiry? Fill out the form to contact our team</p>
+			</header>
+
+
+			<ul class="space-y-3">
+				<li>
+					<a href="tel:+234 (0) 8139054752" class=" flex items-center" space-x-3"="">
+						<img src="images/call.svg" alt="">
+						<span>+234 (0) 8139054752</span>
+					</a>
+				</li>
+				<li>
+					<a href="mailto:support@topupday.net.ng" class="flex items-center space-x-3">
+						<img src="images/direct-inbox.svg" alt="">
+						<span>support@nairapay.net.ng</span>
+					</a>
+				</li>
+					<li>
+					<a href="" class=" flex="" items-center="" space-x-3"="">
+						<br>
+						<span class="font-bold">Address:</span><br>
+						<span>Abuja, Nigeria</span>
+					</a>
+				</li>
+			</ul>
+
+			<div class="space-y-1">
+				<h3>Connect with us on our social media accounts</h3>
+				<ul class="flex items-center space-x-3 py-3">
+					<li>
+						<a href="">
+							<img src="images/instagram.png" class="w-[40px]" alt="" id="my-svg">
+						</a>
+					</li>
+
+					<li>
+						<a href="#">
+							<img src="images/dribble.png" class="w-[40px]" alt="" id="my-svg"> 
+						</a>
+					</li>
+
+					<li>
+						<a href="">
+							<img src="images/twitter.png" class="w-[40px]" alt="" id="my-svg">
+						</a>
+					</li>
+
+					<li>
+						<a href="">
+							<img src="images/youtube.png" class="w-[40px]" alt="" id="my-svg">
+						</a>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="bg-light p-7 rounded-2xl border">
+			<form action="#" class="grid gap-3">
+				<div class="form-group">
+					<label>Full Name</label>
+					<input type="text" class="form-control" placeholder="Enter your full name">
+				</div>
+
+				<div class="form-group">
+					<label>Email Address</label>
+					<input type="text" class="form-control" placeholder="Enter your email address">
+				</div>
+
+				<div class="form-group">
+					<label>Phone Number</label>
+					<input type="text" class="form-control" placeholder="Enter your phone number">
+				</div>
+
+				<div class="form-group">
+					<label>Message</label>
+					<textarea rows="5" class="form-control" placeholder="Enter your message here..."></textarea>
+				</div>
+
+				<div class="form-group">
+					<button type="submit" class="rounded-xl btn btn-lg  btn-primary text-white w-full">Send Message</button>
+				</div>
+			</form>
+		</section>
+	</section>
+</section>
+
+
+
+<footer class="relative z-20 py-5 space-y-5 md:space-y-16">
+		<div class="grid md:grid-cols-4 gap-10 container">
+			<section class="space-y-3 md:col-span-3 flex flex-col items-center md:items-start md:justify-end">
+					<img src="images/logo.png" class="h-[70px] w-auto">
+					
+						<ul class="flex flex-wrap space-x-5 text-sm md:text-base">
+							<li><a href="#">About Us</a></li>
+
+							<li><a href="#">Features</a></li>
+
+							<li><a href="#">Faqs</a></li>
+
+							<li><a href="#">Help</a></li>
+
+							<li><a href="#">Privacy Policy</a></li>
+						</ul>
+			</section>
+
+			<section class="space-y-3 flex flex-col items-center md:items-start md:justify-end ">
+				<h2>Get the App</h2>
+				<div class="flex items-center justify-center md:justify-start space-x-3">
+					<a href="">
+						<img src="images/google-play-store-light.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+					<a href="#">
+						<img src="images/apple-store-light.png" alt="" class="h-[50px] w-auto" id="my-svg">
+					</a>
+				</div>
+			</section>
+		</div>
+	<section class="container flex flex-col md:flex-row text-center md:text-left justify-between items-center text-sm">
+		<p class="opacity-40">© 2024 NairaPay. All rights reserved</p>
+		<ul class="flex items-center justify-center space-x-3 py-3">
+                <li>
+					<a href="">
+						<img src="images/instagram.png" class="w-[30px]" alt="" id="my-svg">
+					</a>
+				</li>
+
+                <li>
+					<a href="#">
+						<img src="images/dribble.png" class="w-[30px]" alt="" id="my-svg"> 
+					</a>
+				</li>
+
+                <li>
+					<a href="">
+						<img src="images/twitter.png" class="w-[30px]" alt="" id="my-svg">
+					</a>
+				</li>
+
+                <li>
+					<a href="">
+						<img src="images/youtube.png" class="w-[30px]" alt="" id="my-svg">
+					</a>
+				</li>
+            </ul>
+	</section>
+</footer>
+</section>
+
+
+<script defer="" src="js/cdn.min.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+	  slidesPerView: 3,
+	  spaceBetween: 30,
+	  loop: true,
+	  autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: ".testimonial-swiper-button-next",
+        prevEl: ".testimonial-swiper-button-prev",
+      },
+	  breakpoints: {
+		0: {
+          slidesPerView: 1,
+          spaceBetween: 30,
+        },
+        640: {
+          slidesPerView: 1,
+          spaceBetween: 30,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 30,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+      },
+    });
+  </script>
+
+
+
+
+</body></html>
+
+
+
+
+
+
+
+            
+
+
+
+
+      
+  
